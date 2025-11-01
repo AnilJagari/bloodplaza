@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Registration</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+</head>
+
+<body class="bg-light">
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const stateDropdown = document.getElementById('state');
+        const districtDropdown = document.getElementById('district');
+        const mandalDropdown = document.getElementById('mandal');
+
+        // Load all states when page loads
+        fetch('/admin/api/states')
+            .then(response => response.json())
+            .then(states => {
+                states.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state.id; // matches controller
+                    option.textContent = state.name;
+                    stateDropdown.appendChild(option);
+                });
+            });
+
+        // When state changes → load districts
+        stateDropdown.addEventListener('change', function () {
+            const stateId = this.value;
+            districtDropdown.innerHTML = '<option value="">Select District</option>';
+            mandalDropdown.innerHTML = '<option value="">Select Mandal</option>';
+            districtDropdown.disabled = true;
+            mandalDropdown.disabled = true;
+
+            if (stateId) {
+                fetch(`/admin/api/districts/${stateId}`)
+                    .then(response => response.json())
+                    .then(districts => {
+                        districts.forEach(d => {
+                            const option = document.createElement('option');
+                            option.value = d.id;
+                            option.textContent = d.name;
+                            districtDropdown.appendChild(option);
+                        });
+                        districtDropdown.disabled = false;
+                    });
+            }
+        });
+
+        // When district changes → load mandals
+        districtDropdown.addEventListener('change', function () {
+            const districtId = this.value;
+            mandalDropdown.innerHTML = '<option value="">Select Mandal</option>';
+            mandalDropdown.disabled = true;
+
+            if (districtId) {
+                fetch(`/admin/api/mandals/${districtId}`)
+                    .then(response => response.json())
+                    .then(mandals => {
+                        mandals.forEach(m => {
+                            const option = document.createElement('option');
+                            option.value = m.id;
+                            option.textContent = m.name;
+                            mandalDropdown.appendChild(option);
+                        });
+                        mandalDropdown.disabled = false;
+                    });
+            }
+        });
+    });
+</script>
+
+<div class="container mt-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+        <div class="card-body">
+            <h3 class="text-center text-danger mb-4">Admin Registration</h3>
+            <form th:action="@{/admin/signup}" th:object="${admin}" method="post">
+                <div class="mb-3"><input class="form-control" th:field="*{name}" placeholder="Full Name" required></div>
+                <div class="mb-3"><input class="form-control" th:field="*{phone}" placeholder="Phone" required></div>
+                <div class="mb-3"><input class="form-control" th:field="*{email}" placeholder="Email" required></div>
+                <div class="mb-3"><input class="form-control" th:field="*{username}" placeholder="Username" required></div>
+                <div class="mb-3"><input class="form-control" type="password" th:field="*{password}" placeholder="Password" required></div>
+
+                <div class="mb-3">
+                    <select class="form-select" id="state" name="state.id" required>
+                        <option value="">Select State</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <select class="form-select" id="district" name="district.id" disabled required>
+                        <option value="">Select District</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <select class="form-select" id="mandal" name="mandal.id" disabled required>
+                        <option value="">Select Mandal</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-danger w-100">Register</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

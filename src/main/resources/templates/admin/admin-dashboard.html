@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">BloodPlaza Admin</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <form th:action="@{/admin/logout}" method="post" style="display:inline;">
+                        <button class="btn btn-danger btn-sm" type="submit">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Admin Info Card -->
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 mx-auto" style="max-width: 700px;">
+        <div class="card-body">
+            <h3 class="text-center text-danger mb-4">
+                Welcome, <span th:text="${admin.name}"></span>!
+            </h3>
+
+            <div class="mb-4 text-center">
+                <p class="text-muted">Below are your registered details</p>
+            </div>
+
+            <table class="table table-bordered">
+                <tbody>
+                <tr>
+                    <th scope="row">Full Name</th>
+                    <td th:text="${admin.name}">Admin Name</td>
+                </tr>
+                <tr>
+                    <th scope="row">Phone</th>
+                    <td th:text="${admin.phone}">1234567890</td>
+                </tr>
+                <tr>
+                    <th scope="row">Email</th>
+                    <td th:text="${admin.email}">admin@example.com</td>
+                </tr>
+                <tr>
+                    <th scope="row">Username</th>
+                    <td th:text="${admin.username}">admin123</td>
+                </tr>
+                <tr>
+                    <th scope="row">State</th>
+                    <td th:text="${admin.state != null ? admin.state.name : 'N/A'}">Telangana</td>
+                </tr>
+                <tr>
+                    <th scope="row">District</th>
+                    <td th:text="${admin.district != null ? admin.district.name : 'N/A'}">Nalgonda</td>
+                </tr>
+                <tr>
+                    <th scope="row">Mandal</th>
+                    <td th:text="${admin.mandal != null ? admin.mandal.name : 'N/A'}">Devarakonda</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="d-flex justify-content-center mt-4">
+                <a href="#" class="btn btn-outline-primary mx-2">View Hospitals</a>
+                <a href="#" class="btn btn-outline-success mx-2">View Donors</a>
+                <a href="#" class="btn btn-outline-warning mx-2">View Reports</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <small>&copy; 2025 Blood Donation Management System | All Rights Reserved.</small>
+</footer>
+
+</body>
+</html>

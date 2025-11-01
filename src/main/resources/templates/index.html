@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation Portal</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <style>
+        body { display: flex; flex-direction: column; min-height: 100vh; }
+        main { flex: 1; }
+        footer { background-color: #343a40; color: white; text-align: center; padding: 1rem; }
+        .role-selection .btn {
+            padding: 0.75rem 2rem;
+            width: 70%;
+            margin: 0 auto 1.25rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div th:replace="navbar :: navbar"></div>
+
+<main>
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+                    <div class="card border-light shadow-sm rounded-4">
+                        <div class="card-body p-4 text-center">
+                            <img th:src="@{/img/logo.svg}" alt="Logo" width="175" height="57" class="mb-4">
+                            <h2 class="fs-5 fw-normal text-secondary mb-4">How would you like to log in?</h2>
+
+                            <div class="d-grid gap-3 role-selection">
+                                <a th:href="@{/admin-login}" class="btn btn-danger">Admin</a>
+                                <a th:href="@{/hospital-login}" class="btn btn-danger">Hospital</a>
+                                <a th:href="@{/donor-login}" class="btn btn-danger">Donor</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<div th:replace="footer :: footer"></div>
+
+</body>
+</html>
