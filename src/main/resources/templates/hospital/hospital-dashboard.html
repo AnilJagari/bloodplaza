@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hospital Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">BloodPlaza Hospital</a>
+        <form th:action="@{/hospital/logout}" method="post" class="ms-auto">
+            <button class="btn btn-danger btn-sm">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="card shadow border-0 mx-auto" style="max-width: 700px;">
+        <div class="card-body">
+            <h3 class="text-center text-danger mb-4">
+                Welcome, <span th:text="${hospital.name}"></span>!
+            </h3>
+            <table class="table table-bordered">
+                <tbody>
+                <tr><th>Hospital Name</th><td th:text="${hospital.name}"></td></tr>
+                <tr><th>Unique Number</th><td th:text="${hospital.uniqnumb}"></td></tr>
+                <tr><th>Email</th><td th:text="${hospital.email}"></td></tr>
+                <tr><th>Phone</th><td th:text="${hospital.phone}"></td></tr>
+                <tr><th>Type</th><td th:text="${hospital.htype}"></td></tr>
+                <tr><th>State</th><td th:text="${hospital.state != null ? hospital.state.name : 'N/A'}"></td></tr>
+                <tr><th>District</th><td th:text="${hospital.district != null ? hospital.district.name : 'N/A'}"></td></tr>
+                <tr><th>Mandal</th><td th:text="${hospital.mandal != null ? hospital.mandal.name : 'N/A'}"></td></tr>
+                </tbody>
+            </table>
+
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-outline-success mx-2">View Donors</a>
+                <a href="#" class="btn btn-outline-warning mx-2">Blood Units</a>
+                <a href="#" class="btn btn-outline-primary mx-2">Requests</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

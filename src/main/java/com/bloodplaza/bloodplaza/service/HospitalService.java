@@ -1,7 +1,6 @@
 package com.bloodplaza.bloodplaza.service;
 
 import com.bloodplaza.bloodplaza.model.Hospital;
-
 import java.util.Optional;
 
 public interface HospitalService {

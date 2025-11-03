@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "district")
 public class District {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -15,7 +16,6 @@ public class District {
     @JoinColumn(name = "state_id")
     private State state;
 
-    // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getName() { return name; }

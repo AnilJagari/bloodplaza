@@ -1,11 +1,11 @@
 package com.bloodplaza.bloodplaza.model;
 
 import jakarta.persistence.*;
-import java.util.List;
 
 @Entity
 @Table(name = "state")
 public class State {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

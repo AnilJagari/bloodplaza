@@ -4,46 +4,93 @@
     <title>Hospital Registration</title>
     <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
 </head>
-<body class="bg-light">
 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const stateDropdown = document.getElementById('state');
+        const districtDropdown = document.getElementById('district');
+        const mandalDropdown = document.getElementById('mandal');
+
+        // ✅ Load all states when page loads
+        fetch('/admin/api/states')
+            .then(response => response.json())
+            .then(states => {
+                states.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state.id;
+                    option.textContent = state.name;
+                    stateDropdown.appendChild(option);
+                });
+            });
+
+        // ✅ When state changes → load districts
+        stateDropdown.addEventListener('change', function () {
+            const stateId = this.value;
+            districtDropdown.innerHTML = '<option value="">Select District</option>';
+            mandalDropdown.innerHTML = '<option value="">Select Mandal</option>';
+
+            fetch(`/admin/api/districts/${stateId}`)
+                .then(response => response.json())
+                .then(districts => {
+                    districts.forEach(d => {
+                        const option = document.createElement('option');
+                        option.value = d.id;
+                        option.textContent = d.name;
+                        districtDropdown.appendChild(option);
+                    });
+                    districtDropdown.disabled = false;
+                });
+        });
+
+        // ✅ When district changes → load mandals
+        districtDropdown.addEventListener('change', function () {
+            const districtId = this.value;
+            mandalDropdown.innerHTML = '<option value="">Select Mandal</option>';
+
+            fetch(`/admin/api/mandals/${districtId}`)
+                .then(response => response.json())
+                .then(mandals => {
+                    mandals.forEach(m => {
+                        const option = document.createElement('option');
+                        option.value = m.id;
+                        option.textContent = m.name;
+                        mandalDropdown.appendChild(option);
+                    });
+                    mandalDropdown.disabled = false;
+                });
+        });
+    });
+</script>
+
+<body class="bg-light">
 <div class="container mt-5">
-    <div class="card shadow-sm mx-auto" style="max-width: 700px;">
+    <div class="card shadow-sm mx-auto" style="max-width: 600px;">
         <div class="card-body">
             <h3 class="text-center text-danger mb-4">Hospital Registration</h3>
 
             <form th:action="@{/hospital/signup}" th:object="${hospital}" method="post">
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <input class="form-control" th:field="*{hospitalName}" placeholder="Hospital Name" required>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <input class="form-control" th:field="*{hospitalId}" placeholder="Hospital ID (5 digits)" required>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <input class="form-control" th:field="*{phone}" placeholder="Phone Number" required>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <input class="form-control" th:field="*{email}" placeholder="Email Address" required>
-                    </div>
+                <div class="mb-3">
+                    <input class="form-control" th:field="*{name}" placeholder="Hospital Name" required>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label"><b>Hospital Type</b></label><br>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" th:field="*{type}" value="govt">
-                        <label class="form-check-label">Govt</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" th:field="*{type}" value="private">
-                        <label class="form-check-label">Private</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" th:field="*{type}" value="other">
-                        <label class="form-check-label">Other</label>
-                    </div>
+                    <input class="form-control" th:field="*{uniqnumb}" placeholder="Unique Number" required>
+                </div>
+
+                <div class="mb-3">
+                    <input class="form-control" th:field="*{phone}" placeholder="Phone" required>
+                </div>
+
+                <div class="mb-3">
+                    <input class="form-control" th:field="*{email}" placeholder="Email" required>
+                </div>
+
+                <div class="mb-3">
+                    <input class="form-control" th:field="*{username}" placeholder="Username" required>
+                </div>
+
+                <div class="mb-3">
+                    <input class="form-control" type="password" th:field="*{password}" placeholder="Password" required>
                 </div>
 
                 <div class="mb-3">
@@ -65,10 +112,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <input class="form-control" th:field="*{username}" placeholder="Username" required>
-                </div>
-                <div class="mb-3">
-                    <input class="form-control" type="password" th:field="*{password}" placeholder="Password" required>
+                    <input class="form-control" th:field="*{htype}" placeholder="Hospital Type" required>
                 </div>
 
                 <button class="btn btn-danger w-100">Register</button>
@@ -76,55 +120,5 @@
         </div>
     </div>
 </div>
-
-<!-- Dynamic Dropdown Script -->
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const stateDropdown = document.getElementById('state');
-        const districtDropdown = document.getElementById('district');
-        const mandalDropdown = document.getElementById('mandal');
-
-        fetch('/admin/api/states')
-            .then(res => res.json())
-            .then(states => states.forEach(s => {
-                const opt = document.createElement('option');
-                opt.value = s.id;
-                opt.textContent = s.name;
-                stateDropdown.appendChild(opt);
-            }));
-
-        stateDropdown.addEventListener('change', function () {
-            fetch(`/admin/api/districts/${this.value}`)
-                .then(res => res.json())
-                .then(data => {
-                    districtDropdown.innerHTML = '<option value="">Select District</option>';
-                    data.forEach(d => {
-                        const opt = document.createElement('option');
-                        opt.value = d.id;
-                        opt.textContent = d.name;
-                        districtDropdown.appendChild(opt);
-                    });
-                    districtDropdown.disabled = false;
-                    mandalDropdown.disabled = true;
-                });
-        });
-
-        districtDropdown.addEventListener('change', function () {
-            fetch(`/admin/api/mandals/${this.value}`)
-                .then(res => res.json())
-                .then(data => {
-                    mandalDropdown.innerHTML = '<option value="">Select Mandal</option>';
-                    data.forEach(m => {
-                        const opt = document.createElement('option');
-                        opt.value = m.id;
-                        opt.textContent = m.name;
-                        mandalDropdown.appendChild(opt);
-                    });
-                    mandalDropdown.disabled = false;
-                });
-        });
-    });
-</script>
-
 </body>
 </html>
